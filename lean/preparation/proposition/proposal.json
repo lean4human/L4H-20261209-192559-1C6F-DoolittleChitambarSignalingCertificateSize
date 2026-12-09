@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,n',d$ be positive integers with $1\\le d<n'$, and let $P$ be a classical channel from $[n]$ to $[n']$.",
+      "id": "finite-alphabets",
+      "lean_fragment": "∀ (m k d : ℕ), 1 ≤ d → d < k → ∀ (p : Fin m → Fin k → ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each input $x$, the numbers $P(y\\mid x)$ are nonnegative and sum to $1$ over $y$.",
+      "id": "stochastic-kernel",
+      "lean_fragment": "(∀ x y, 0 ≤ p x y) ∧ (∀ x, (∑ y, p x y) = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $d$-message simulation consists of a probability distribution $q$ on a finite shared seed set, independent of the input, and conditional probability kernels $T_\\lambda(j\\mid x)$ and $R_\\lambda(y\\mid j)$ for each seed $\\lambda$.",
+      "id": "protocol-data",
+      "lean_fragment": "∃ n : ℕ, ∃ q : Fin n → ℝ,\n    ∃ t : Fin n → α → Fin d → ℝ, ∃ r : Fin n → Fin d → Fin k → ℝ,\n      (∀ l, 0 ≤ q l) ∧ (∑ l, q l = 1) ∧\n      (∀ l, DoolittleChitambar.IsRowStochastic (t l)) ∧\n      (∀ l, DoolittleChitambar.IsRowStochastic (r l))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "They satisfy\n$$\nP(y\\mid x)=\\sum_\\lambda q(\\lambda)\\sum_{j\\in[d]}R_\\lambda(y\\mid j)T_\\lambda(j\\mid x)\n$$\nfor every input $x$ and output $y$.",
+      "id": "simulation-equality",
+      "lean_fragment": "∀ x y, p x y = ∑ l, q l * ∑ μ, r l μ y * t l x μ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose $P$ cannot be simulated exactly with $d$ messages and shared randomness.",
+      "id": "simulation-failure",
+      "lean_fragment": "DoolittleChitambar.IsRowStochastic p →\n    ¬ DoolittleChitambar.IsSimulable d p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that there exists a nonempty input subset $I\\subseteq[n]$ with $|I|\\le \\binom{n'}{d}$ for which $P|_I$ also cannot be simulated with $d$ messages and shared randomness.",
+      "id": "bounded-witness",
+      "lean_fragment": "∃ i : Finset (Fin m), i.Nonempty ∧ i.card ≤ k.choose d ∧\n      ¬ DoolittleChitambar.IsSimulable d ((i : Set (Fin m)).domRestrict p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The restriction keeps all $n'$ outputs and the same conditional probabilities for inputs in $I$.",
+      "id": "input-restriction",
+      "lean_fragment": "((i : Set (Fin m)).domRestrict p)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0902cfbf8af2e43d73bd6ec3d550a5f312c65214",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement uses stochastic kernels on finite alphabets and records a nonempty input restriction of at most the binomial bound that retains failure of exact simulation.",
+      "credit": "Brian Doolittle and Eric Chitambar state the general conjecture after Theorem 2 of arXiv:2102.12543v1. Their theorem implies the six-input bound for four outputs and two messages. TrureTuring records the general finite proof in SignalingDimensionHellyCertificate.result.",
+      "motivation": "A small set of inputs can certify failure of exact classical simulation with shared randomness. The bound depends only on the output and message alphabet sizes.",
+      "statement": "Let $n,n',d$ be positive integers with $1\\le d<n'$, and let $P$ be a classical channel from $[n]$ to $[n']$. Suppose $P$ cannot be simulated exactly with $d$ messages and shared randomness. Prove that there exists a nonempty input subset $I\\subseteq[n]$ with $|I|\\le \\binom{n'}{d}$ for which $P|_I$ also cannot be simulated with $d$ messages and shared randomness. The restriction keeps all $n'$ outputs and the same conditional probabilities for inputs in $I$.",
+      "title": "Doolittle–Chitambar conjecture on input certificate size for signaling dimension"
+    },
+    "zh": {
+      "contribution": "形式化命题用有限字母表上的随机核表示信道和模拟，要求给出基数至多为二项式上界的非空输入子集，其限制信道仍无法精确模拟。",
+      "credit": "Brian Doolittle 和 Eric Chitambar 在 arXiv:2102.12543v1 的定理 2 后提出一般猜想。定理 2 推出四输出、两消息时的六输入上界。TrureTuring 的 SignalingDimensionHellyCertificate.result 证明一般有限情形。",
+      "motivation": "少量输入便能见证使用共享随机性的经典精确模拟失败。所需输入数的上界只依赖输出字母表与消息字母表的大小。",
+      "statement": "设 $n,n',d$ 为正整数，满足 $1\\le d<n'$，且 $P$ 是从 $[n]$ 到 $[n']$ 的经典信道。若 $P$ 无法用 $d$ 种消息和共享随机性精确模拟，证明存在非空输入子集 $I\\subseteq[n]$，满足 $|I|\\le \\binom{n'}{d}$，使得限制信道 $P|_I$ 也无法用 $d$ 种消息和共享随机性精确模拟。限制信道保留全部 $n'$ 个输出，以及 $I$ 中各输入的原有条件概率。",
+      "title": "Doolittle–Chitambar 信令维数的输入证书大小猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-192559-1C6F-DoolittleChitambarSignalingCertificateSize",
+  "review_scope": {
+    "boundary_cases": "Definition 1 takes positive message counts. For d ≥ k it suffices to send the output label. The empty-input lemma handles m = 0 for the Lean parameter range.",
+    "correspondence": {
+      "conclusion": "There is a nonempty finite subset of inputs whose cardinality satisfies i.card ≤ k.choose d and whose input restriction still fails d-message simulation with the original outputs.",
+      "correspondence": "Relabel the paper’s n inputs and n′ outputs as Fin m and Fin k. Read the paper’s input columns as input-first rows and use the same conditional entries and finite seed mixture.",
+      "definitions": "Section II and Eq. (2) define stochastic channels and exact mixtures of stochastic encoders and decoders with a common seed distribution. Appendix B.1 supplies finite convex combinations.",
+      "hypotheses": "Quantify over positive finite alphabets and message counts with d < n′. The channel is stochastic and admits no d-message protocol. The empty Lean input domain also has a protocol.",
+      "reviewer": "site-review-Wxqb3EsK4VdAgD8q7nFrBPz2M8VC-8x47xz9ZE7iwYg",
+      "scope": "The target states the general finite classical input certificate. Theorem 2 of arXiv:2102.12543v1 provides the case k = 4, d = 2 and the bound six.",
+      "source_statement": "Section III.B, PDF page 6, immediately after Theorem 2 of arXiv:2102.12543v1, conjectures that at most binomial(n′, d) inputs suffice to certify classical signaling dimension greater than d."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines both predicates directly. The bound to prove comes from the paragraph after Theorem 2. The reference proof is cited separately at the fixed TrureTuring revision.",
+    "domains": "Natural sizes index the finite input, output and message alphabets. Channel, encoder, decoder and seed probabilities take real values.",
+    "nonvacuity": "For the two-input two-output identity channel and one message, the two distinct output laws cannot both be generated from an input-independent seed and the sole message.",
+    "preparer": "site-publication-0902cfbf8af2e43d73bd6ec3d550a5f312c65214",
+    "reviewer": "site-review-Wxqb3EsK4VdAgD8q7nFrBPz2M8VC-8x47xz9ZE7iwYg",
+    "source_sha256": "62731ecb9e431ac3cd1ef0f01089ec0fb3bceb667f1cecc4b220c719b5906b67",
+    "target_digest": "12ca3114021617dc175edbf7e4d3628de105f5fc82d8f94ceb6b4552f6634f37"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Brian Doolittle",
+      "Eric Chitambar"
+    ],
+    "locator": "§ III.B, PDF p. 6, first paragraph after Theorem 2, sentence beginning “We conjecture that in general”.",
+    "path": "README.md",
+    "prior_credit": "Doolittle and Chitambar prove the four-output, two-message case in Theorem 2. The cited TrureTuring declaration proves the general certificate bound for finite classical channels.",
+    "revision": "0902cfbf8af2e43d73bd6ec3d550a5f312c65214",
+    "sha256": "62731ecb9e431ac3cd1ef0f01089ec0fb3bceb667f1cecc4b220c719b5906b67"
+  },
+  "source_digest": "62731ecb9e431ac3cd1ef0f01089ec0fb3bceb667f1cecc4b220c719b5906b67",
+  "sources": {
+    "README.md": {
+      "sha256": "62731ecb9e431ac3cd1ef0f01089ec0fb3bceb667f1cecc4b220c719b5906b67"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- A stochastic kernel with input-first indexing. -/\ndef DoolittleChitambar.IsRowStochastic {A B : Type*} [Fintype B]\n    (p : A → B → ℝ) : Prop :=\n  (∀ x y, 0 ≤ p x y) ∧ (∀ x, (∑ y, p x y) = 1)\n\n/-- Exact simulation with d messages and a finite shared random seed, as in Eq. (2). -/\ndef DoolittleChitambar.IsSimulable {α : Type} {k : ℕ} (d : ℕ)\n    (p : α → Fin k → ℝ) : Prop :=\n  ∃ n : ℕ, ∃ q : Fin n → ℝ,\n    ∃ t : Fin n → α → Fin d → ℝ, ∃ r : Fin n → Fin d → Fin k → ℝ,\n      (∀ l, 0 ≤ q l) ∧ (∑ l, q l = 1) ∧\n      (∀ l, DoolittleChitambar.IsRowStochastic (t l)) ∧\n      (∀ l, DoolittleChitambar.IsRowStochastic (r l)) ∧\n      ∀ x y, p x y = ∑ l, q l * ∑ μ, r l μ y * t l x μ\n\n/-- The certificate-size conjecture following Theorem 2 of arXiv:2102.12543v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m k d : ℕ), 1 ≤ d → d < k → ∀ (p : Fin m → Fin k → ℝ),\n    DoolittleChitambar.IsRowStochastic p →\n    ¬ DoolittleChitambar.IsSimulable d p →\n    ∃ i : Finset (Fin m), i.Nonempty ∧ i.card ≤ k.choose d ∧\n      ¬ DoolittleChitambar.IsSimulable d ((i : Set (Fin m)).domRestrict p)\n",
+    "state": "preparing",
+    "target_digest": "12ca3114021617dc175edbf7e4d3628de105f5fc82d8f94ceb6b4552f6634f37"
+  },
+  "target_id": "proposition"
+}

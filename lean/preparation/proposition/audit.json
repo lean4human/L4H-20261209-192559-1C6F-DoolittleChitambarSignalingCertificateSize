@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The paper takes n positive. In Lean, m = 0 is vacuous by the fixed empty-input simulation lemma. Sending output labels covers d ≥ k.",
+      "clause": "finite-alphabets",
+      "conclusion": "The universal implication gives a witness for every eligible choice of alphabet sizes and channel.",
+      "definitions": "Labels starting at one in the paper are identified with the corresponding Fin types by shifting labels by one.",
+      "dependencies": "Section II Definition 1 supplies the finite classical alphabets and the positive integer message parameter.",
+      "hypotheses": "The explicit message range is 1 ≤ d < k, and the stochasticity premise makes p a channel.",
+      "nonvacuity": "The binary identity channel is stochastic and requires two messages, so m = k = 2 and d = 1 test the premises.",
+      "quantifiers": "The target quantifies over each input size m, output size k, message size d and real table p.",
+      "scope_and_credit": "Doolittle and Chitambar formulate the finite classical conjecture after Theorem 2. These parameters identify its general case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty input type both universal requirements are vacuous. The simulation premise then rules out failure.",
+      "clause": "stochastic-kernel",
+      "conclusion": "The two conjuncts give exactly a probability law on the full output alphabet for each legal input.",
+      "definitions": "The paper puts an input in a matrix column. Lean stores the input first and sums over the output index.",
+      "dependencies": "Section II explains the column-stochastic convention. The Lean predicate uses the finite output sum from Mathlib.",
+      "hypotheses": "A real-valued table enters the conjecture only subject to the separately stated IsRowStochastic premise.",
+      "nonvacuity": "For any input with an available output, a point mass gives an example of a normalized stochastic row.",
+      "quantifiers": "Nonnegativity is quantified over all input and output pairs, while the normalization is required for each fixed input.",
+      "scope_and_credit": "The orientation is a relabeling of the classical channel convention used by the paper’s authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty seed set cannot satisfy normalization. When d = 1 the encoder always sends the unique message.",
+      "clause": "protocol-data",
+      "conclusion": "These data specify a single shared-randomness protocol with an input-independent seed law.",
+      "definitions": "The encoder sends a Fin d message for each input and seed. The decoder outputs a Fin k label for each message and seed.",
+      "dependencies": "Equation (2) gives the protocol. Appendix B.1 identifies the signaling polytope as a finite convex hull, allowing finite seeds.",
+      "hypotheses": "The mass function is nonnegative and normalized, and both kernels are stochastic for every seed.",
+      "nonvacuity": "A unit mass on one seed with deterministic kernels supplies a valid protocol whenever d and k are positive.",
+      "quantifiers": "One seed size, mass function and family of kernels are chosen jointly before all inputs and outputs.",
+      "scope_and_credit": "The simulation model is the one used by Doolittle and Chitambar. Fin indexes a finite seed set of arbitrary size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A seed with zero mass has zero contribution. A one-message protocol offers just one term in the inner sum.",
+      "clause": "simulation-equality",
+      "conclusion": "The weighted product of decoding and encoding probabilities reproduces each channel entry exactly.",
+      "definitions": "The outer sum mixes over shared seeds and the inner sum iterates over Fin d, the message alphabet.",
+      "dependencies": "This is Eq. (2) after renaming its message m to j in the manuscript and to μ in Lean.",
+      "hypotheses": "The equality is imposed together with the normalization and stochasticity side conditions on the protocol data.",
+      "nonvacuity": "A one-seed deterministic protocol reproduces its induced channel exactly and satisfies the equation.",
+      "quantifiers": "The equality holds for every input x and every output y for the same protocol data.",
+      "scope_and_credit": "The matched equation is the paper’s classical simulation rule and is applied to both input domains in the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If d reaches n or n′, sending an input or output label suffices for simulation, so the failure premise is vacuous.",
+      "clause": "simulation-failure",
+      "conclusion": "The implication starts from failure on the full input alphabet and seeks a restriction witnessing the same failure.",
+      "definitions": "Failure means nonmembership in the d-message signaling polytope of Definition 1. Unused message labels allow a smaller alphabet.",
+      "dependencies": "Equation (2) and Definition 1 identify the simulation predicate. Equation (3) explains the elementary upper bound.",
+      "hypotheses": "The antecedent includes stochasticity and the two message range inequalities from the universal binder.",
+      "nonvacuity": "For d = 1 the output law is independent of input. Different point masses on two binary inputs give a concrete failure.",
+      "quantifiers": "For each admissible p the premise negates existence of any protocol meeting the preceding definition.",
+      "scope_and_credit": "The strict comparison of signaling dimension with d in the authors’ conjecture is precisely this failure premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When m is at most the binomial bound and positive, the full input set is an admissible size choice.",
+      "clause": "bounded-witness",
+      "conclusion": "The conclusion gives an inclusive binomial upper bound and failure of the same d-message simulation on the restriction.",
+      "definitions": "A Finset of Fin m gives the chosen inputs and Nat.choose counts d-element subsets of the k-output alphabet.",
+      "dependencies": "Section III.B gives the binomial coefficient. The paragraph after Theorem 2 illustrates the input restriction for four outputs.",
+      "hypotheses": "The witness is conditional on failure of exact simulation on the full stochastic channel in the stated parameter range.",
+      "nonvacuity": "At d = 1 two differing input rows require a two-input witness and the binomial bound is k ≥ 2.",
+      "quantifiers": "For every eligible failed p there exists a single input subset satisfying nonemptiness, size and simulation failure.",
+      "scope_and_credit": "Theorem 2 yields the six-input example. The cited TrureTuring theorem proves the authors’ general upper bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the selected set is the whole input alphabet, its subtype is a relabeling of the original domain.",
+      "clause": "input-restriction",
+      "conclusion": "Restricted failure is tested using the same output and message alphabets and exact same-entry simulation equation.",
+      "definitions": "Set.domRestrict composes the input argument with subtype inclusion and keeps the output type Fin k.",
+      "dependencies": "Section III.B discusses retaining at most six input columns in the four-output setting and generalizes the input count.",
+      "hypotheses": "The finite set supplies the subtype of retained input labels. The channel p supplies all of the restricted rows.",
+      "nonvacuity": "Restricting a stochastic row keeps its normalization because every output term remains in the sum.",
+      "quantifiers": "The restricted table is evaluated on every selected input and every original output.",
+      "scope_and_credit": "The restriction is the classical subchannel described in the authors’ certificate conjecture, with the full output alphabet.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "940da06e2265b0ee2823111ea5775198e3c8d90e6c9d3d35cd986b86dc8d245c",
+  "repository": "lean4human/L4H-20261209-192559-1C6F-DoolittleChitambarSignalingCertificateSize",
+  "reviewer_operation": "site-review-Wxqb3EsK4VdAgD8q7nFrBPz2M8VC-8x47xz9ZE7iwYg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven anchored clauses cover finite alphabets and message range, stochasticity, shared seed and kernels, the exact simulation equation, failure on the original channel, the nonempty binomially bounded witness and preservation of all output coordinates. Equation (2), Definition 1, Appendix B.1 and the conjecture after Theorem 2 account for all premise and conclusion components. The vacuous empty-input case and the elementary large-message case explain the domain alignment.",
+  "source_digest": "62731ecb9e431ac3cd1ef0f01089ec0fb3bceb667f1cecc4b220c719b5906b67",
+  "target_id": "proposition"
+}
