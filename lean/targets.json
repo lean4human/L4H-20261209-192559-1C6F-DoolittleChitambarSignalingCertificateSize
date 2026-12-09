@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-192559-1C6F-DoolittleChitambarSignalingCertificateSize",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n,n',d$ be positive integers with $1\\le d<n'$, and let $P$ be a classical channel from $[n]$ to $[n']$. Suppose $P$ cannot be simulated exactly with $d$ messages and shared randomness. Prove that there exists a nonempty input subset $I\\subseteq[n]$ with $|I|\\le \\binom{n'}{d}$ for which $P|_I$ also cannot be simulated with $d$ messages and shared randomness. The restriction keeps all $n'$ outputs and the same conditional probabilities for inputs in $I$.",
+          "title": "Doolittle–Chitambar conjecture on input certificate size for signaling dimension",
+          "value": "The conjecture bounds the number of inputs needed to witness failure of exact simulation solely in terms of the output and message alphabet sizes. Theorem 2 of the source gives the case $n'=4$ and $d=2$, where the bound is six inputs."
+        },
+        "zh": {
+          "statement": "设 $n,n',d$ 为正整数，满足 $1\\le d<n'$，且 $P$ 是从 $[n]$ 到 $[n']$ 的经典信道。若 $P$ 无法用 $d$ 种消息和共享随机性精确模拟，证明存在非空输入子集 $I\\subseteq[n]$，满足 $|I|\\le \\binom{n'}{d}$，使得限制信道 $P|_I$ 也无法用 $d$ 种消息和共享随机性精确模拟。限制信道保留全部 $n'$ 个输出，以及 $I$ 中各输入的原有条件概率。",
+          "title": "Doolittle–Chitambar 信令维数的输入证书大小猜想",
+          "value": "该猜想仅用输出字母表和消息字母表的大小，就为见证精确模拟失败所需的输入数给出了上界。原文定理 2 处理了 $n'=4$、$d=2$ 的情形，此时至多需要六个输入。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Brian Doolittle",
+          "Eric Chitambar"
+        ],
+        "locator": "§ III.B, PDF p. 6, first paragraph after Theorem 2, sentence beginning “We conjecture that in general”.",
+        "path": "README.md",
+        "prior_credit": "Doolittle and Chitambar prove the four-output, two-message case in Theorem 2. The cited TrureTuring declaration proves the general certificate bound for finite classical channels.",
+        "revision": "0902cfbf8af2e43d73bd6ec3d550a5f312c65214",
+        "sha256": "62731ecb9e431ac3cd1ef0f01089ec0fb3bceb667f1cecc4b220c719b5906b67"
+      },
+      "state": "preparing",
+      "target_digest": "12ca3114021617dc175edbf7e4d3628de105f5fc82d8f94ceb6b4552f6634f37"
+    }
+  }
 }
