@@ -24,6 +24,30 @@
           "value": "该猜想仅用输出字母表和消息字母表的大小，就为见证精确模拟失败所需的输入数给出了上界。原文定理 2 处理了 $n'=4$、$d=2$ 的情形，此时至多需要六个输入。"
         }
       },
+      "review": {
+        "boundary_cases": "Definition 1 takes positive message counts. For d ≥ k it suffices to send the output label. The empty-input lemma handles m = 0 for the Lean parameter range.",
+        "correspondence": {
+          "conclusion": "There is a nonempty finite subset of inputs whose cardinality satisfies i.card ≤ k.choose d and whose input restriction still fails d-message simulation with the original outputs.",
+          "correspondence": "Relabel the paper’s n inputs and n′ outputs as Fin m and Fin k. Read the paper’s input columns as input-first rows and use the same conditional entries and finite seed mixture.",
+          "definitions": "Section II and Eq. (2) define stochastic channels and exact mixtures of stochastic encoders and decoders with a common seed distribution. Appendix B.1 supplies finite convex combinations.",
+          "hypotheses": "Quantify over positive finite alphabets and message counts with d < n′. The channel is stochastic and admits no d-message protocol. The empty Lean input domain also has a protocol.",
+          "reviewer": "site-review-Wxqb3EsK4VdAgD8q7nFrBPz2M8VC-8x47xz9ZE7iwYg",
+          "scope": "The target states the general finite classical input certificate. Theorem 2 of arXiv:2102.12543v1 provides the case k = 4, d = 2 and the bound six.",
+          "source_statement": "Section III.B, PDF page 6, immediately after Theorem 2 of arXiv:2102.12543v1, conjectures that at most binomial(n′, d) inputs suffice to certify classical signaling dimension greater than d."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines both predicates directly. The bound to prove comes from the paragraph after Theorem 2. The reference proof is cited separately at the fixed TrureTuring revision.",
+        "domains": "Natural sizes index the finite input, output and message alphabets. Channel, encoder, decoder and seed probabilities take real values.",
+        "evidence": {
+          "audit_sha256": "b3681c3daf275973b9029bd1408124d3cf622e821781710cab551eaddffc31ff",
+          "owner_pull_request": 1,
+          "proposal_sha256": "940da06e2265b0ee2823111ea5775198e3c8d90e6c9d3d35cd986b86dc8d245c"
+        },
+        "nonvacuity": "For the two-input two-output identity channel and one message, the two distinct output laws cannot both be generated from an input-independent seed and the sole message.",
+        "preparer": "site-publication-0902cfbf8af2e43d73bd6ec3d550a5f312c65214",
+        "reviewer": "site-review-Wxqb3EsK4VdAgD8q7nFrBPz2M8VC-8x47xz9ZE7iwYg",
+        "source_sha256": "62731ecb9e431ac3cd1ef0f01089ec0fb3bceb667f1cecc4b220c719b5906b67",
+        "target_digest": "12ca3114021617dc175edbf7e4d3628de105f5fc82d8f94ceb6b4552f6634f37"
+      },
       "source": {
         "authors": [
           "Brian Doolittle",
@@ -35,7 +59,7 @@
         "revision": "0902cfbf8af2e43d73bd6ec3d550a5f312c65214",
         "sha256": "62731ecb9e431ac3cd1ef0f01089ec0fb3bceb667f1cecc4b220c719b5906b67"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "12ca3114021617dc175edbf7e4d3628de105f5fc82d8f94ceb6b4552f6634f37"
     }
   }
